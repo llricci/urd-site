@@ -1,0 +1,107 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Botao from "../components/Botao.astro";
+import Menu from "../components/Menu.astro";
+
+const email = "foguetes@ufabc.edu.br";
+const assunto = encodeURIComponent("Patrocínio UFABC Rocket Design");
+
+const motivos = [
+  {
+    titulo: "Formação de talentos",
+    texto:
+      "Estudantes aplicam na prática engenharia, gestão e trabalho em equipe.",
+  },
+  {
+    titulo: "Pesquisa e inovação",
+    texto:
+      "Os projetos desenvolvem soluções em foguetes, satélites e sistemas associados.",
+  },
+  {
+    titulo: "Impacto social",
+    texto:
+      "Ações de extensão aproximam a ciência e o setor aeroespacial da comunidade.",
+  },
+];
+---
+
+<Layout titulo="Patrocine | UFABC Rocket Design">
+  <Menu />
+  <main>
+    <section class="chamada">
+      <h1>Patrocine a equipe</h1>
+      <p>
+        Apoie estudantes da UFABC que projetam, constroem e lançam foguetes.
+      </p>
+      <Botao href={`mailto:${email}?subject=${assunto}`} variante="secundario">
+        Fale com a gente
+      </Botao>
+    </section>
+
+    <section class="motivos">
+      {motivos.map((m) => (
+        <article>
+          <h2>{m.titulo}</h2>
+          <p>{m.texto}</p>
+        </article>
+      ))}
+    </section>
+
+    <section class="plano">
+      <h2>Plano de patrocínio</h2>
+      <p>
+        Nosso plano está disponível sob consulta. Escreva para{" "}
+        <a href={`mailto:${email}`}>{email}</a>.
+      </p>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem 1rem 4rem;
+    text-align: center;
+  }
+
+  .chamada {
+    padding: 3rem 0;
+  }
+
+  h1 {
+    font-family: var(--font-titulo);
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    margin: 0;
+  }
+
+  h2 {
+    font-family: var(--font-titulo);
+  }
+
+  .chamada p {
+    font-size: 1.25rem;
+    margin-bottom: 2rem;
+  }
+
+  .motivos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+
+  article {
+    padding: 2rem;
+    background: #131a45;
+    border-radius: 20px;
+    line-height: 1.6;
+  }
+
+  .plano {
+    padding-top: 4rem;
+  }
+
+  a {
+    color: inherit;
+  }
+</style>

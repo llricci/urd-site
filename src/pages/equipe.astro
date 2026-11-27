@@ -1,0 +1,376 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { Image } from "astro:assets";
+import { Font } from "astro:assets";
+
+import Menu from "../components/Menu.astro";
+import logo from "../assets/logo.png";
+import fotoPesquisa from "../assets/nucleos/pesquisa.png";
+import fotoMarketing from "../assets/nucleos/marketing.png";
+import fotoExtensao from "../assets/nucleos/extensao.png";
+import fotoGestao from "../assets/nucleos/gestao.png";
+import fotoMissao from "../assets/nucleos/missao.png";
+
+const textos = {
+  pesquisa: "Texto do Núcleo de Pesquisa.",
+  marketing: "Texto do Núcleo de Marketing.",
+  extensao: "Texto do Núcleo de Extensão.",
+  gestao: "Texto do Núcleo de Gestão.",
+  missao: "Texto do Núcleo de Missão.",
+};
+
+const nucleos = [
+  {
+    id: "pesquisa",
+    nome: "Núcleo de Pesquisa",
+    foto: fotoPesquisa,
+    texto: textos.pesquisa,
+    x: 220,
+    y: 112,
+    cor: "#0A2666",
+    fatia: "683,324 498,264 683,129",
+    linha: "M362 112 H462 Q480 112 480 130 V153 Q480 171 498 171 H597",
+  },
+  {
+    id: "marketing",
+    nome: "Núcleo de Marketing",
+    foto: fotoMarketing,
+    texto: textos.marketing,
+    x: 1144,
+    y: 112,
+    cor: "#081C4D",
+    fatia: "683,324 683,129 868,264",
+    linha: "M1001 112 H917 Q899 112 899 130 V180 Q899 198 881 198 H797",
+  },
+  {
+    id: "extensao",
+    nome: "Núcleo de Extensão",
+    foto: fotoExtensao,
+    texto: textos.extensao,
+    x: 1146,
+    y: 481,
+    cor: "#2B609E",
+    fatia: "683,324 868,264 798,482",
+    linha: "M828 395 H897 Q915 395 915 413 V463 Q915 481 933 481 H1004",
+  },
+  {
+    id: "gestao",
+    nome: "Núcleo de Gestão",
+    foto: fotoGestao,
+    texto: textos.gestao,
+    x: 683,
+    y: 585,
+    cor: "#0D2A63",
+    fatia: "683,324 798,482 568,482",
+    linha: "M683 482 V526",
+  },
+  {
+    id: "missao",
+    nome: "Núcleo de Missão",
+    foto: fotoMissao,
+    texto: textos.missao,
+    x: 206,
+    y: 464,
+    cor: "#6B7480",
+    fatia: "683,324 568,482 498,264",
+    linha: "M348 464 H423 Q441 464 441 446 V426 Q441 408 459 408 H540",
+  },
+];
+---
+
+<Layout>
+  <html lang="pt-BR">
+    <head>
+      <meta charset="utf-8" />
+      <meta name="viewport" content="width=device-width" />
+      <title>Equipe | UFABC Rocket Design</title>
+      <Font cssVariable="--font-titulo" preload />
+      <Font cssVariable="--font-texto" preload />
+    </head>
+    <body>
+      <Menu />
+
+      <main>
+        <div class="diagrama">
+          <svg viewBox="0 0 1366 690" aria-hidden="true">
+            {nucleos.map((n) => (
+              <path d={n.linha} class="linha" />
+            ))}
+            {nucleos.map((n) => (
+              <polygon
+                points={n.fatia}
+                fill={n.cor}
+                data-nucleo={n.id}
+                class="fatia"
+              />
+            ))}
+          </svg>
+
+          <Image src={logo} alt="" width={420} class="logo" />
+
+          {nucleos.map((n) => (
+            <button
+              type="button"
+              class="etiqueta"
+              data-nucleo={n.id}
+              style={`left: ${n.x / 13.66}%; top: ${n.y / 6.9}%`}
+            >
+              {n.nome}
+            </button>
+          ))}
+        </div>
+      </main>
+
+      {nucleos.map((n) => (
+        <dialog id={`nucleo-${n.id}`}>
+          <form method="dialog">
+            <button class="fechar" aria-label="Fechar">
+              ×
+            </button>
+          </form>
+          <div class="ficha">
+            <div>
+              <h2>{n.nome}</h2>
+              <p>{n.texto}</p>
+            </div>
+            <Image src={n.foto} alt={n.nome} width={500} />
+          </div>
+        </dialog>
+      ))}
+    </body>
+  </html>
+</Layout>
+
+<script>
+  document.querySelectorAll("[data-nucleo]").forEach((el) => {
+    el.addEventListener("click", () => {
+      const id = el.getAttribute("data-nucleo");
+      (
+        document.getElementById(`nucleo-${id}`) as HTMLDialogElement
+      ).showModal();
+    });
+  });
+
+  // fecha ao clicar fora
+  document.querySelectorAll("dialog").forEach((d) => {
+    d.addEventListener("click", (e) => {
+      if (e.target === d) d.close();
+    });
+  });
+
+  const alvos = document.querySelectorAll("[data-nucleo]");
+
+  function destacar(id: string | null) {
+    alvos.forEach((el) => {
+      el.classList.toggle(
+        "apagado",
+        id !== null && el.getAttribute("data-nucleo") !== id,
+      );
+    });
+  }
+
+  alvos.forEach((el) => {
+    el.addEventListener("mouseenter", () =>
+      destacar(el.getAttribute("data-nucleo")),
+    );
+    el.addEventListener("mouseleave", () => destacar(null));
+    el.addEventListener("focus", () =>
+      destacar(el.getAttribute("data-nucleo")),
+    );
+    el.addEventListener("blur", () => destacar(null));
+  });
+</script>
+
+<style>
+  body {
+    margin: 0;
+    background: #0b1030;
+    color: #f5f5f7;
+    font-family: var(--font-texto);
+  }
+
+  /* diagrama */
+  main {
+    min-height: calc(100vh - 5rem);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .diagrama {
+    position: relative;
+    container-type: inline-size;
+    width: min(95%, calc((100vh - 7rem) * 1.98));
+    aspect-ratio: 1366 / 690;
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .linha {
+    fill: none;
+    stroke: rgb(245 245 247 / 0.6);
+    stroke-width: 3;
+  }
+
+  .fatia {
+    stroke: #0b1030;
+    stroke-width: 8;
+    cursor: pointer;
+    transition: opacity 0.3s;
+  }
+
+  .fatia,
+  .fatia:focus {
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .diagrama .logo {
+    position: absolute;
+    left: 50%;
+    top: 47%;
+    width: 15%;
+    height: auto;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  /* botões dos núcleos */
+  .etiqueta {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    width: 21%;
+    padding: 1.2cqw;
+    background: #0b1030;
+    color: #f5f5f7;
+    border: 2px solid #f5f5f7;
+    border-radius: 6px;
+    font-family: var(--font-titulo);
+    font-size: 1.7cqw;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.3s;
+  }
+
+  .apagado {
+    opacity: 0.35;
+  }
+
+  /* pop-up */
+  dialog {
+    box-sizing: border-box;
+    width: min(850px, 92vw);
+    padding: 0;
+    overflow: auto;
+    background: #131a45;
+    color: #f5f5f7;
+    border: 1px solid rgb(255 255 255 / 0.15);
+    border-radius: 20px;
+    box-shadow: 0 30px 80px rgb(0 0 0 / 0.6);
+    opacity: 0;
+    transform: translateY(20px) scale(0.96);
+    transition:
+      opacity 0.3s,
+      transform 0.3s,
+      overlay 0.3s allow-discrete,
+      display 0.3s allow-discrete;
+  }
+
+  dialog[open] {
+    opacity: 1;
+    transform: none;
+  }
+
+  @starting-style {
+    dialog[open] {
+      opacity: 0;
+      transform: translateY(20px) scale(0.96);
+    }
+  }
+
+  dialog::backdrop {
+    background: rgb(5 8 25 / 0.6);
+    backdrop-filter: blur(8px);
+  }
+
+  form {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+  }
+
+  .fechar {
+    width: 2.5rem;
+    height: 2.5rem;
+    border: none;
+    border-radius: 50%;
+    background: rgb(0 0 0 / 0.5);
+    color: inherit;
+    font-size: 1.5rem;
+    cursor: pointer;
+  }
+
+  .ficha {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    align-items: stretch;
+  }
+
+  .ficha > div {
+    padding: 2.5rem;
+    line-height: 1.6;
+  }
+
+  .ficha :global(img) {
+    width: 100%;
+    height: 100%;
+    min-height: 250px;
+    object-fit: cover;
+  }
+
+  h2 {
+    font-family: var(--font-titulo);
+    margin-top: 0;
+  }
+
+  strong {
+    display: inline-block;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 2px solid #f5f5f7;
+    font-size: 1.5rem;
+  }
+
+  /* celular */
+  @media (max-width: 800px) {
+    svg,
+    .diagrama .logo {
+      display: none;
+    }
+
+    .diagrama {
+      width: 100%;
+      aspect-ratio: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .etiqueta {
+      position: static;
+      transform: none;
+      width: 80%;
+      padding: 1rem;
+      font-size: 1rem;
+    }
+
+    .apagado {
+      opacity: 1;
+    }
+  }
+</style>

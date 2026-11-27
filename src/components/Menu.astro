@@ -1,0 +1,45 @@
+---
+import { Image } from "astro:assets";
+import logo from "../assets/logo.png";
+---
+
+<header>
+  <a href="/" aria-label="Página inicial">
+    <Image src={logo} alt="UFABC Rocket Design" width={120} />
+  </a>
+
+  <nav>
+    <a href="/">Início</a>
+    <a href="/projetos">Projetos</a>
+    <a href="/equipe">Equipe</a>
+    <a href="/patrocine">Patrocine</a>
+  </nav>
+</header>
+
+<style>
+  header {
+    box-sizing: border-box;
+    height: 5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 1.5rem;
+  }
+
+  header :global(img) {
+    display: block;
+    width: 60px;
+    height: auto;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+
+  nav a {
+    color: inherit;
+    text-decoration: none;
+  }
+</style>

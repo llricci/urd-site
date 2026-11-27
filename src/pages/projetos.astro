@@ -1,0 +1,211 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Menu from "../components/Menu.astro";
+
+import { getCollection } from "astro:content";
+import { Image } from "astro:assets";
+
+const projetos = await getCollection("projetos");
+projetos.sort((a, b) => b.data.ano - a.data.ano);
+const inicial = Math.min(1, projetos.length - 1);
+---
+
+<Layout>
+  <html lang="pt-BR">
+    <head>
+      <meta charset="utf-8" />
+      <meta name="viewport" content="width=device-width" />
+      <title>Projetos | UFABC Rocket Design</title>
+    </head>
+    <body>
+      <Menu />
+      <main>
+        <div class="roda" style={`--ativo: ${inicial}`}>
+          <div class="arco"></div>
+          {projetos.map(({ data }, i) => (
+            <button
+              type="button"
+              class:list={[
+                "item",
+                { ativo: i === inicial, longe: Math.abs(i - inicial) > 1 },
+              ]}
+              style={`--i: ${i}`}
+              aria-label={data.nome}
+            >
+              <Image
+                src={data.patch ?? data.foto}
+                alt=""
+                width={300}
+                height={300}
+              />
+            </button>
+          ))}
+        </div>
+
+        <div class="info" aria-live="polite">
+          {projetos.map(({ id, data }, i) => (
+            <article hidden={i !== inicial}>
+              <h1>{data.nome}</h1>
+              <p>{data.ano}</p>
+              <Image src={data.foto} alt={`Projeto ${data.nome}`} />
+              <p>{data.resumo}</p>
+            </article>
+          ))}
+        </div>
+      </main>
+    </body>
+  </html>
+</Layout>
+
+<script>
+  const roda = document.querySelector<HTMLElement>(".roda")!;
+  const itens = document.querySelectorAll(".item");
+  const fichas = document.querySelectorAll<HTMLElement>(".info article");
+
+  itens.forEach((item, escolhido) => {
+    item.addEventListener("click", () => {
+      roda.style.setProperty("--ativo", String(escolhido));
+      itens.forEach((el, i) => {
+        el.classList.toggle("ativo", i === escolhido);
+        el.classList.toggle("longe", Math.abs(i - escolhido) > 1);
+      });
+      fichas.forEach((ficha, i) => (ficha.hidden = i !== escolhido));
+    });
+  });
+</script>
+
+<style>
+  body {
+    margin: 0;
+    background: #0b1030;
+    color: #f5f5f7;
+  }
+
+  main {
+    display: grid;
+    grid-template-columns: 80vh 1fr;
+    height: calc(100vh - 5rem);
+    max-width: 1600px;
+    margin: 0 auto;
+  }
+
+  .roda {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .arco {
+    position: absolute;
+    width: 124vh;
+    height: 124vh;
+    left: -57vh;
+    top: calc(50% - 62vh);
+    border: 3px solid currentColor;
+    border-radius: 50%;
+  }
+
+  .item {
+    --ang: calc((var(--i) - var(--ativo)) * 28deg);
+    position: absolute;
+    left: 5vh;
+    top: 50%;
+    width: 19vh;
+    height: 19vh;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+    filter: brightness(0.35);
+    transform: translate(-50%, -50%) rotate(var(--ang)) translateX(62vh)
+      rotate(calc(-1 * var(--ang)));
+    transition:
+      transform 0.5s ease,
+      filter 0.3s,
+      opacity 0.5s,
+      visibility 0.5s;
+  }
+
+  .item :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .item:hover {
+    filter: brightness(0.7);
+  }
+
+  .item.ativo {
+    filter: none;
+  }
+
+  .item.longe {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .info {
+    align-self: center;
+    padding: 2rem;
+    max-height: 100%;
+    overflow-y: auto;
+    box-sizing: border-box;
+  }
+
+  .info :global(img) {
+    display: block;
+    max-width: 100%;
+    max-height: 40vh;
+    width: auto;
+    height: auto;
+    margin-bottom: 2rem;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  @media (max-width: 900px) {
+    main {
+      display: block;
+      height: auto;
+    }
+    .arco {
+      display: none;
+    }
+    .roda {
+      display: flex;
+      gap: 1rem;
+      overflow-x: auto;
+      padding: 1rem;
+    }
+    .item,
+    .item.longe {
+      position: static;
+      flex: 0 0 90px;
+      width: 90px;
+      height: 90px;
+      transform: none;
+      opacity: 1;
+      visibility: visible;
+    }
+  }
+
+  @media (min-width: 901px) {
+    :global(header) {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 10;
+    }
+
+    main {
+      height: 100vh;
+    }
+
+    .info {
+      padding-top: 5rem;
+    }
+  }
+</style>
