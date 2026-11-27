@@ -1,0 +1,282 @@
+---
+import { Image } from "astro:assets";
+
+import logo_equipe from "../assets/logo.png";
+
+import Botao from "./Botao.astro";
+
+import altair from "../assets/patrocinadores/altair.png";
+import ansys from "../assets/patrocinadores/ansys.png";
+import bizu from "../assets/patrocinadores/bizu.png";
+import brasfila from "../assets/patrocinadores/brasfila.png";
+import circuibras from "../assets/patrocinadores/circuibras.png";
+import esss from "../assets/patrocinadores/esss.png";
+import gpda from "../assets/patrocinadores/gpda.png";
+import guatifer from "../assets/patrocinadores/guatifer.png";
+import inova from "../assets/patrocinadores/inova.png";
+import jade from "../assets/patrocinadores/jade.png";
+import locfer from "../assets/patrocinadores/locfer.png";
+import macjee from "../assets/patrocinadores/macjee.png";
+import mathworks from "../assets/patrocinadores/mathworks.png";
+import maxiar from "../assets/patrocinadores/maxiar.png";
+import mtb from "../assets/patrocinadores/mtb.png";
+import multitech from "../assets/patrocinadores/multitech.png";
+import redelease from "../assets/patrocinadores/redelease.png";
+import rubberplast from "../assets/patrocinadores/rubberplast.png";
+import senai from "../assets/patrocinadores/senai.png";
+import siciliano from "../assets/patrocinadores/siciliano.png";
+import spacefarming from "../assets/patrocinadores/spacefarming.png";
+import spawnpinturas from "../assets/patrocinadores/spawnpinturas.png";
+import texiglass from "../assets/patrocinadores/texiglass.png";
+import ufabc from "../assets/patrocinadores/ufabc.png";
+import wrmetais from "../assets/patrocinadores/wrmetais.png";
+
+const sponsors = [
+  {
+    tier: "diamante",
+    color: "#00B4B4",
+    logos: [
+      {
+        name: "Guatifer",
+        url: "https://www.guatiferusinagem.com.br/",
+        logo: guatifer,
+      },
+      {
+        name: "SENAI",
+        url: "https://www.sp.senai.br/unidade/santoandre/",
+        logo: senai,
+      },
+    ],
+  },
+  {
+    tier: "ouro",
+    color: "#D4AF37",
+    logos: [
+      {
+        name: "Balanças Siciliano",
+        url: "https://sicilianobalancas.com.br/",
+        logo: siciliano,
+      },
+      {
+        name: "Engineering Simulation And Scientific Software",
+        url: "https://www.esss.com",
+        logo: esss,
+      },
+      {
+        name: "Fundação Universidade Federal do ABC",
+        url: "https://www.ufabc.edu.br",
+        logo: ufabc,
+      },
+      {
+        name: "InovaUFABC Agência de Inovação",
+        url: "https://inova.ufabc.edu.br",
+        logo: inova,
+      },
+      {
+        name: "Space Farming Brazil",
+        url: "https://www.embrapa.br/en/pecuaria-sudeste/agricultura-espacial",
+        logo: spacefarming,
+      },
+    ],
+  },
+  {
+    tier: "prata",
+    color: "#A8A8A8",
+    logos: [
+      { name: "Altair Engineering", url: "https://altair.com", logo: altair },
+      { name: "Ansys", url: "https://www.ansys.com", logo: ansys },
+      { name: "Bizu Space", url: "https://www.bizu.space/pt", logo: bizu },
+      { name: "BrasFila", url: "https://www.brasfila.com.br/", logo: brasfila },
+      {
+        name: "Circuibras",
+        url: "https://circuibras.com.br",
+        logo: circuibras,
+      },
+      { name: "GPDA", url: "https://www.gpdaufabc.tech", logo: gpda },
+      {
+        name: "Jade Art's",
+        url: "https://www.facebook.com/artesjade/",
+        logo: jade,
+      },
+      { name: "Mac Jee", url: "https://macjee.com.br", logo: macjee },
+      {
+        name: "Math Works",
+        url: "https://www.mathworks.com/",
+        logo: mathworks,
+      },
+      { name: "MTB Mantas Térmicas", url: "https://mantamtb.com", logo: mtb },
+      { name: "Multitech", url: "https://multittech.com.br", logo: multitech },
+      {
+        name: "Rubber Plast",
+        url: "https://www.rubberplast.com.br",
+        logo: rubberplast,
+      },
+      {
+        name: "Spawn Pinturas",
+        url: "https://www.facebook.com/SPAWNPINTURAS",
+        logo: spawnpinturas,
+      },
+      { name: "Texiglass", url: "https://texiglass.com.br/", logo: texiglass },
+      {
+        name: "WR Metais",
+        url: "https://www.facebook.com/p/Wr-Metais-100063988244180/",
+        logo: wrmetais,
+      },
+    ],
+  },
+  {
+    tier: "bronze",
+    color: "#CD7F32",
+    logos: [
+      {
+        name: "Redelease",
+        url: "https://www.redelease.ind.br/",
+        logo: redelease,
+      },
+      { name: "MaxiAr", url: "https://www.maxiar.com.br/", logo: maxiar },
+      { name: "LOCFER", url: "https://locfer.com.br", logo: locfer },
+    ],
+  },
+];
+---
+
+<section class="patrocinadores">
+  <Image src={logo_equipe} alt="" width={1000} class="marca-dagua" />
+
+  <h2>Patrocinadores</h2>
+
+  {sponsors.map((cota) => (
+    <div class="cota">
+      <div class="faixa" style={`background: ${cota.color}`}>
+        <h3>{cota.tier}</h3>
+      </div>
+      <div class="logos">
+        {cota.logos.map((p) => (
+          <a href={p.url} target="_blank" rel="noopener">
+            <Image src={p.logo} alt={p.name} width={320} />
+          </a>
+        ))}
+      </div>
+    </div>
+  ))}
+
+  <p>Quer apoiar a equipe? Consulte nosso plano de patrocínio.</p>
+  <Botao href="/patrocine" variante="secundario">
+    Seja um patrocinador
+  </Botao>
+</section>
+
+<style>
+  .patrocinadores {
+    box-sizing: border-box;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    padding: 3rem 1rem;
+    text-align: center;
+
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  .patrocinadores .marca-dagua {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(90vh, 90%);
+    height: auto;
+    opacity: 0.08;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  h2 {
+    font-size: 3rem;
+    margin: 0 0 1rem;
+  }
+
+  .cota {
+    display: flex;
+    gap: 1rem;
+    width: 100%;
+    max-width: 1400px;
+  }
+
+  .faixa {
+    flex: 0 0 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  h3 {
+    margin: 0;
+    font-size: 1.25rem;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+  }
+
+  .logos {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1rem;
+    align-content: center;
+    justify-items: center;
+    min-height: 135px;
+  }
+
+  .logos a {
+    min-width: 0;
+  }
+
+  .logos :global(img) {
+    width: 100%;
+    max-width: 180px;
+    height: 80px;
+    object-fit: contain;
+  }
+
+  @media (max-width: 600px) {
+    .logos {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  /* telas grandes: tudo em 100vh */
+  @media (min-width: 900px) {
+    .patrocinadores {
+      height: 100vh;
+      min-height: 0;
+      padding: 2vh 1rem;
+      gap: 1.5vh;
+    }
+
+    h2 {
+      font-size: 5vh;
+      margin: 0;
+    }
+
+    h3 {
+      font-size: 1.8vh;
+    }
+
+    p {
+      margin: 1rem;
+    }
+
+    .logos {
+      min-height: 9vh;
+      row-gap: 1.5vh;
+    }
+
+    .logos :global(img) {
+      height: 7vh;
+    }
+  }
+</style>

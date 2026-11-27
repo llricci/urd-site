@@ -1,0 +1,135 @@
+---
+import { Image } from "astro:assets";
+import equipe_conquistas from "../assets/equipe_conquistas.png";
+
+const conquistas = [
+  {
+    ano: 2026,
+    competicao: "LASC",
+    resultado: "Best Experimental Rocket",
+    projeto: "Airumã",
+  },
+  {
+    ano: 2025,
+    competicao: "IREC",
+    resultado: "1º Lugar na Categoria 10k SRAD Solid",
+    projeto: "Aracê",
+  },
+  {
+    ano: 2026,
+    competicao: "LASC",
+    resultado: "1º Lugar na Categoria 3 km",
+    projeto: "Airumã",
+  },
+  {
+    ano: 2026,
+    competicao: "IREC",
+    resultado: "Campeões da Competição de Inovação",
+    projeto: "Airumã",
+  },
+  {
+    ano: 2026,
+    competicao: "LASC",
+    resultado: "RocketPy Award for Computational Simulation",
+    projeto: "Airumã",
+  },
+  {
+    ano: 2026,
+    competicao: "LASC",
+    resultado: "Juan Pablo Rengifo Award for Flight Dynamics",
+    projeto: "Airumã",
+  },
+];
+
+// conquistas.sort((a, b) => b.ano - a.ano);
+---
+
+<section class="conquistas">
+  <Image
+    src={equipe_conquistas}
+    alt="Equipe e suas conquistas"
+    layout="full-width"
+    class="equipe_conquistas"
+  />
+
+  <div class="conteudo">
+    <h2>Conquistas</h2>
+    <ul>
+      {conquistas.map((c) => (
+        <li>
+          <strong>{c.ano}</strong>
+          <div>
+            <h3>{c.resultado}</h3>
+            <p>
+              {c.competicao} · {c.projeto}
+            </p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .conquistas {
+    position: relative;
+    box-sizing: border-box;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 1rem;
+    color: white;
+  }
+
+  .conquistas .equipe_conquistas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .conquistas::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgb(11 16 48 / 0.65);
+  }
+
+  .conteudo {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: fit-content;
+  }
+
+  h2 {
+    text-align: center;
+    font-size: 3rem;
+    margin-bottom: 3rem;
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid #ccc;
+  }
+
+  strong {
+    font-size: 2rem;
+  }
+
+  h3,
+  p {
+    margin: 0;
+  }
+</style>

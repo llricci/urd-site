@@ -1,0 +1,132 @@
+---
+import { Font } from "astro:assets";
+
+const { title = "UFABC Rocket Design" } = Astro.props;
+---
+
+<!doctype html>
+<html lang="pt-BR">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{title}</title>
+		<Font cssVariable="--font-titulo" preload />
+		<Font cssVariable="--font-texto" preload />
+	</head>
+	<body>
+		<main>
+			<slot />
+		</main>
+	</body>
+</html>
+
+<style is:global>
+	:root {
+		--cor-fundo: #0b1030;
+		--cor-texto: #f5f5f7;
+	}
+
+	body {
+		margin: 0;
+		background: var(--cor-fundo);
+		color: var(--cor-texto);
+		font-family: var(--font-texto);
+	}
+
+	h1,
+	h2,
+	h3,
+	strong {
+		font-family: var(--font-titulo);
+	}
+
+	@media (min-width: 900px) and (min-height: 700px) {
+		html {
+			scroll-snap-type: y mandatory;
+		}
+
+		section {
+			scroll-snap-align: start;
+			/* scroll-snap-stop: always; */
+		}
+	}
+
+	/* 1. Use a more-intuitive box-sizing model */
+	*,
+	*::before,
+	*::after {
+		box-sizing: border-box;
+	}
+
+	/* 2. Remove default margin */
+	*:not(dialog) {
+		margin: 0;
+	}
+
+	/* 3. Enable keyword animations */
+	@media (prefers-reduced-motion: no-preference) {
+		html {
+			interpolate-size: allow-keywords;
+		}
+	}
+
+	body {
+		/* 4. Increase line-height */
+		line-height: 1.5;
+		/* 5. Improve text rendering */
+		-webkit-font-smoothing: antialiased;
+	}
+
+	/* 6. Improve media defaults */
+	img,
+	picture,
+	video,
+	canvas,
+	svg {
+		display: block;
+		max-width: 100%;
+	}
+
+	/* 7. Inherit fonts for form controls */
+	input,
+	button,
+	textarea,
+	select {
+		font: inherit;
+	}
+
+	/* 8. Avoid text overflows */
+	p,
+	h1,
+	h2,
+	h3,
+	h4,
+	h5,
+	h6 {
+		overflow-wrap: break-word;
+	}
+
+	/* 9. Improve line wrapping */
+	p {
+		text-wrap: pretty;
+	}
+	h1,
+	h2,
+	h3,
+	h4,
+	h5,
+	h6 {
+		text-wrap: balance;
+	}
+
+	/*
+		10. Create a root stacking context
+	*/
+	#root,
+	#__next {
+		isolation: isolate;
+	}
+</style>

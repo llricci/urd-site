@@ -1,0 +1,102 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+import Destaques from "../components/Destaques.astro";
+import Numeros from "../components/Numeros.astro";
+import QuemSomos from "../components/QuemSomos.astro";
+import Conquistas from "../components/Conquistas.astro";
+import Patrocinadores from "../components/Patrocinadores.astro";
+import Footer from "../components/Footer.astro";
+
+import Botao from "../components/Botao.astro";
+
+import { Image } from "astro:assets";
+
+import equipe_lasc from "../assets/equipe_lasc.png";
+import logo_equipe from "../assets/logo.png";
+---
+
+<Layout>
+	<section class="hero">
+		<Image
+			src={equipe_lasc}
+			alt="Equipe na LASC 2026"
+			loading="eager"
+			fetchpriority="high"
+			layout="full-width"
+			class="hero-img"
+		/>
+		<div class="hero-texto">
+			<Image
+				src={logo_equipe}
+				alt="Logo da UFABC Rocket Design"
+				width={360}
+				class="logo"
+			/>
+			<h1>UFABC Rocket Design</h1>
+			<p>O céu não é o limite, é apenas o começo</p>
+
+			<div class="botoes">
+				<Botao href="/projetos">Conheça os projetos</Botao>
+				<Botao href="/patrocine" variante="secundario">
+					Apoie a equipe
+				</Botao>
+			</div>
+		</div>
+	</section>
+
+	<QuemSomos />
+	<Numeros />
+	<Destaques />
+	<Conquistas />
+	<Patrocinadores />
+	<Footer />
+</Layout>
+
+<style>
+	.hero {
+		position: relative;
+		height: 100vh;
+	}
+
+	.hero-img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.hero::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		background: rgb(11 16 48 / 0.65);
+	}
+
+	.hero-texto {
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		align-items: center;
+		text-align: center;
+		font-size: 1.6rem;
+		padding: 1rem;
+		color: white;
+	}
+
+	.hero-texto .logo {
+		width: 180px;
+		height: auto;
+		margin-bottom: 1rem;
+	}
+
+	.botoes {
+		padding-top: 1rem;
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 1rem;
+	}
+</style>

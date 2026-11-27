@@ -1,0 +1,97 @@
+---
+import { Image } from "astro:assets";
+import logo_equipe from "../assets/logo.png";
+
+import Botao from "./Botao.astro";
+
+const colunas = [
+  {
+    titulo: "História",
+    texto:
+      "Fundada em 20 de janeiro de 2010, a UFABC Rocket Design é a primeira e maior equipe de foguetemodelismo do Brasil. Com mais de 20 projetos e diversos prêmios em competições internacionais, destacamo-nos pelo impacto gerado na sociedade, tanto pelas iniciativas de extensão quanto pelas mais de 100 pesquisas publicadas.",
+  },
+  {
+    titulo: "Valores e Objetivos",
+    texto:
+      "Somos entusiastas do setor aeroespacial, que trabalhamos para desenvolver o cenário brasileiro através do ensino, pesquisa, desenvolvimento, produção e lançamento de foguetes.",
+  },
+  {
+    titulo: "Organização",
+    texto:
+      "Somos uma equipe multidisciplinar, com alunos de mais de 15 cursos divididos em cinco áreas: Gestão, Missão, Pesquisa, Extensão e Marketing. Unindo diferentes formações, buscamos excelência por meio da colaboração e troca de conhecimentos, o que enriquece nossos projetos e permite soluções inovadoras para alcançar voos cada vez mais altos.",
+  },
+];
+---
+
+<section class="quem-somos">
+  <Image src={logo_equipe} alt="" width={1000} class="marca-dagua" />
+
+  <h2>Quem somos</h2>
+
+  <div class="colunas">
+    {colunas.map((c) => (
+      <div>
+        <h3>{c.titulo}</h3>
+        <p>{c.texto}</p>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .quem-somos {
+    box-sizing: border-box;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 3rem 1rem;
+
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  .quem-somos .marca-dagua {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(90vh, 90%);
+    height: auto;
+    opacity: 0.04;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  h2,
+  h3 {
+    text-align: center;
+  }
+
+  h2 {
+    font-size: 3rem;
+    margin-bottom: 0;
+    padding-bottom: 1.5rem;
+  }
+
+  h3 {
+    font-size: 1.3rem;
+  }
+
+  .colunas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 3.5rem;
+  }
+
+  p {
+    text-align: justify;
+    text-indent: 3.5rem;
+    font-size: 1.15rem;
+    line-height: 1.6;
+    hyphens: auto;
+  }
+</style>

@@ -1,0 +1,79 @@
+---
+const numeros = [
+  { valor: "2010", rotulo: "Ano de fundação" },
+  { valor: "120+", rotulo: "Membros" },
+  { valor: "40+", rotulo: "Consultores" },
+  { valor: "500+", rotulo: "Atuaram" },
+  { valor: "20+", rotulo: "Projetos" },
+];
+
+import { Image } from "astro:assets";
+
+import equipe_rg from "../assets/equipe_rg.png";
+---
+
+<section class="numeros">
+  <Image
+    src={equipe_rg}
+    alt="Equipe em uma RG"
+    layout="full-width"
+    class="numeros-img"
+  />
+  <div class="grade">
+    {numeros.map((n) => (
+      <div>
+        <strong>{n.valor}</strong>
+        <span>{n.rotulo}</span>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .numeros {
+    position: relative;
+    box-sizing: border-box;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 1rem;
+    color: white;
+  }
+
+  .numeros .numeros-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .numeros::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgb(11 16 48 / 0.65);
+  }
+
+  .grade {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+    width: 100%;
+    max-width: 1500px;
+    text-align: center;
+  }
+
+  strong {
+    display: block;
+    font-size: 4.5rem;
+    line-height: 1.1;
+  }
+
+  span {
+    font-size: 1.3rem;
+  }
+</style>
