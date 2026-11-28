@@ -12,13 +12,17 @@ import fotoGestao from "../assets/nucleos/gestao.png";
 import fotoMissao from "../assets/nucleos/missao.png";
 
 const textos = {
-  pesquisa: "Texto do Núcleo de Pesquisa.",
-  marketing: "Texto do Núcleo de Marketing.",
-  extensao: "Texto do Núcleo de Extensão.",
-  gestao: "Texto do Núcleo de Gestão.",
-  missao: "Texto do Núcleo de Missão.",
+  gestao:
+    "Formado pelos departamentos de Tecnologia da Informação (TI) e Recursos Humanos & Monetários (RH&M) e tendo a Capitania como cargo associado, é o núcleo que tem como funções administrar tanto os projetos como os membros da equipe, além de organizar atualizações do estatuto, quando necessário.",
+  marketing:
+    "O núcleo de Marketing administra as mídias sociais, cria produtos e é de suma importância para a obtenção de recursos, trabalhando junto ao Núcleo de Gestão para garantir os fundos necessários ao desenvolvimento dos projetos da equipe.",
+  pesquisa:
+    "As atividades do Núcleo de Pesquisa estão fundamentadas no eixo de Pesquisa da UFABC, que consiste no desenvolvimento de pesquisas científicas. Possui objetivo de proporcionar aos membros a vivência da área, pela presença em simpósios de divulgação, bem como por meio dos programas disponibilizados pela universidade, usualmente de maneira paralela aos editais da Pró-Reitoria de Pesquisa (PROPES), podendo ser, mas não limitado a caráter de Iniciação Científica (IC) e Pesquisando Desde o Primeiro Dia (PDPD). Existem, dentro do núcleo, diferentes eixos de pesquisa, conforme especificado em cada edital, de acordo com a disponibilidade de temáticas de interesse da equipe e de professores orientadores, sendo por essa motivação não aqui identificado.",
+  extensao:
+    "As atividades do Núcleo de Extensão estão fundamentadas no eixo de caráter extensionista da UFABC, dentro da instituição como atividades de grande caráter social e alinhadas com a Pró-Reitoria de Extensão e Cultura (PROEC).",
+  missao:
+    "As atividades do Núcleo de Missão estão fundamentadas no eixo de ensino da UFABC. É o primeiro e maior núcleo da UFABC Rocket Design, conta com 4 (quatro) departamentos, são eles: Sistemas Embarcados, Estruturas, Propulsão e Recuperação.",
 };
-
 const nucleos = [
   {
     id: "pesquisa",
@@ -263,7 +267,7 @@ const nucleos = [
   /* pop-up */
   dialog {
     box-sizing: border-box;
-    width: min(850px, 92vw);
+    width: min(1000px, 92vw);
     padding: 0;
     overflow: auto;
     background: #131a45;
@@ -320,16 +324,23 @@ const nucleos = [
     align-items: stretch;
   }
 
+  .ficha p {
+    text-align: justify;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+  }
+
   .ficha > div {
     padding: 2.5rem;
     line-height: 1.6;
   }
 
   .ficha :global(img) {
-    width: 100%;
-    height: 100%;
-    min-height: 250px;
-    object-fit: cover;
+    width: calc(100% - 3rem);
+    height: auto;
+    align-self: center;
+    margin: 1.5rem;
+    border-radius: 16px;
   }
 
   h2 {

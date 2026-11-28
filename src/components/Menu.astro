@@ -1,18 +1,20 @@
 ---
 import { Image } from "astro:assets";
 import logo from "../assets/logo.png";
+
+const base = import.meta.env.BASE_URL;
 ---
 
 <header>
-  <a href="/urd-site/" aria-label="Página inicial">
-    <Image src={logo} alt="UFABC Rocket Design" width={120} />
+  <a href={base} aria-label="Página inicial">
+    <Image src={logo} alt="UFABC Rocket Design" loading="eager" width={120} />
   </a>
 
   <nav>
-    <a href="/urd-site/">Início</a>
-    <a href="/urd-site/projetos">Projetos</a>
-    <a href="/urd-site/equipe">Equipe</a>
-    <a href="/urd-site/patrocine">Patrocine</a>
+    <a href={base}>Início</a>
+    <a href={`${base}projetos`}>Projetos</a>
+    <a href={`${base}equipe`}>Equipe</a>
+    <a href={`${base}patrocine`}>Patrocine</a>
   </nav>
 </header>
 

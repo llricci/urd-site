@@ -1,12 +1,13 @@
 ---
 nome: "Airumã"
-ano: 2026
-resumo: "Pariatur occaecat qui excepteur culpa amet nostrud. Adipisicing nostrud non elit magna qui dolor reprehenderit do incididunt esse veniam duis. Ex ex labore amet tempor Lorem tempor sit. Nulla officia quis id ipsum amet velit est. Qui proident ut consectetur veniam aliquip ut enim non consectetur Lorem anim quis."
+ano: "2026"
+resumo: "O foguete mais vitorioso da equipe, conquistando 4 prêmios na LASC 2026"
 foto: "../../assets/foguetes/airuma.png"
 patch: "../../assets/patches/patch_airuma.png"
-destaques: true
+destaque: true
+topicos:
+  - "Motor projetado com classe N, propelente KNSB com geometria Finocyl."
+  - "Paraquedas de área variável."
+  - "Voou na IREC 2026 e nos conquistou o prêmio de inovação Dr. Gilmore e, com isso, muita visibilidade, além de nos tornar os primeiros latino-americanos a conseguir tal feito."
+  - "Voou na LASC de 2026 e nos trouxe a premiação de Melhor Foguete Experimental do Ano, além do 1º lugar na categoria 3000m Solid Rocket Propulsion System, e os prêmios, RocketPy Award for Computational Simulation e Juan Pablo Rengifo Award for Flight Dynamics."
 ---
-
-Laboris culpa adipisicing in eiusmod reprehenderit cupidatat laborum ex nulla nulla veniam consectetur. Voluptate enim Lorem consectetur tempor non aliqua proident nostrud nulla quis anim ad. Esse proident sunt in occaecat. Culpa in tempor excepteur officia nulla laborum sunt id ullamco eu. Nulla sunt incididunt eu deserunt excepteur.
-
-Laboris minim in id laboris eu ipsum enim dolore aute nulla. Quis nisi veniam pariatur velit culpa. Elit in enim dolore eu nulla officia esse ad deserunt aute esse et mollit. Minim excepteur laborum duis elit velit ex reprehenderit cupidatat irure aliquip esse duis magna.

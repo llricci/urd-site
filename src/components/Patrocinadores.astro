@@ -138,6 +138,8 @@ const sponsors = [
     ],
   },
 ];
+
+const base = import.meta.env.BASE_URL;
 ---
 
 <section class="patrocinadores">
@@ -161,7 +163,7 @@ const sponsors = [
   ))}
 
   <p>Quer apoiar a equipe? Consulte nosso plano de patrocínio.</p>
-  <Botao href="/urd-site/patrocine" variante="secundario">
+  <Botao href={`${base}patrocine`} variante="secundario">
     Seja um patrocinador
   </Botao>
 </section>

@@ -1,12 +1,13 @@
 ---
 nome: "Aracê"
-ano: 2024
-resumo: "Pariatur occaecat qui excepteur culpa amet nostrud. Adipisicing nostrud non elit magna qui dolor reprehenderit do incididunt esse veniam duis. Ex ex labore amet tempor Lorem tempor sit. Nulla officia quis id ipsum amet velit est. Qui proident ut consectetur veniam aliquip ut enim non consectetur Lorem anim quis."
+ano: "2023–2025"
+ordem: 22
+resumo: "Foguete que voou na IREC e na LASC em 2025."
 foto: "../../assets/foguetes/arace.png"
 patch: "../../assets/patches/patch_arace.png"
-destaques: true
+destaque: true
+topicos:
+  - "Motor projetado com classe N, propelente KNSB."
+  - "Voou na IREC 2025 e nos conquistou o prêmio de 1° lugar na categoria 10k feet SRAD solid e, com isso, muita visibilidade, além de nos tornar os primeiros latino-americanos a conseguir tal feito."
+  - "Voou na LASC de 2025 e nos trouxe a premiação de Team Sportsmanship, além do 3° lugar na categoria 3000m Solid Rocket Propulsion System e o 5° no RocketPy Award for Computational Simulation."
 ---
-
-Laboris culpa adipisicing in eiusmod reprehenderit cupidatat laborum ex nulla nulla veniam consectetur. Voluptate enim Lorem consectetur tempor non aliqua proident nostrud nulla quis anim ad. Esse proident sunt in occaecat. Culpa in tempor excepteur officia nulla laborum sunt id ullamco eu. Nulla sunt incididunt eu deserunt excepteur.
-
-Laboris minim in id laboris eu ipsum enim dolore aute nulla. Quis nisi veniam pariatur velit culpa. Elit in enim dolore eu nulla officia esse ad deserunt aute esse et mollit. Minim excepteur laborum duis elit velit ex reprehenderit cupidatat irure aliquip esse duis magna.

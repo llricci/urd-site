@@ -3,13 +3,20 @@ import { Image } from "astro:assets";
 import logo from "../assets/logo.png";
 
 const redes = [
-  { nome: "Instagram", url: "#" },
-  { nome: "LinkedIn", url: "#" },
-  { nome: "YouTube", url: "#" },
-  { nome: "TikTok", url: "#" },
+  { nome: "Instagram", url: "https://www.instagram.com/ufabcrocketdesign/" },
+  {
+    nome: "LinkedIn",
+    url: "https://www.linkedin.com/company/ufabc-rocket-design",
+  },
+  {
+    nome: "YouTube",
+    url: "https://www.youtube.com/@UFABCRocketDesign",
+  },
+  { nome: "TikTok", url: "https://www.tiktok.com/@ufabcrocketdesign" },
 ];
 
 const email = "foguetes@ufabc.edu.br";
+const base = import.meta.env.BASE_URL;
 ---
 
 <footer>
@@ -35,10 +42,10 @@ const email = "foguetes@ufabc.edu.br";
     </div>
 
     <nav aria-label="Rodapé">
-      <a href="/urd-site/">Início</a>
-      <a href="/urd-site/equipe">Equipe</a>
-      <a href="/urd-site/projetos">Projetos</a>
-      <a href="/urd-site/patrocine">Patrocine</a>
+      <a href={base}>Início</a>
+      <a href={`${base}equipe`}>Equipe</a>
+      <a href={`${base}projetos`}>Projetos</a>
+      <a href={`${base}patrocine`}>Patrocine</a>
     </nav>
   </div>
 

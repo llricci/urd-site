@@ -1,12 +1,14 @@
 ---
 nome: "Polo"
-ano: 2020
-resumo: "Pariatur occaecat qui excepteur culpa amet nostrud. Adipisicing nostrud non elit magna qui dolor reprehenderit do incididunt esse veniam duis. Ex ex labore amet tempor Lorem tempor sit. Nulla officia quis id ipsum amet velit est. Qui proident ut consectetur veniam aliquip ut enim non consectetur Lorem anim quis."
-foto: "../../assets/foguetes/aquita.png"
+ano: "2020–2023"
+ordem: 19
+resumo: "Projeto teórico focado na otimização dos subsistemas."
+foto: "../../assets/404.png"
 patch: "../../assets/patches/patch_polo.png"
-destaques: true
+destaque: false
+topicos:
+  - "Projeto teórico, projetado para ser o estado da arte na ciência aeroespacial e Focado em otimização máxima possível dos subsistemas."
+  - "Motor projetado com classe N, propelente KNSB."
+  - "Projeto começou a ser desenvolvido pré pandemia."
+  - "Levado para a LASC 2022, para a categoria 3 km SM, como relatório técnico, garantindo 2° melhor relatório técnico da categoria."
 ---
-
-Laboris culpa adipisicing in eiusmod reprehenderit cupidatat laborum ex nulla nulla veniam consectetur. Voluptate enim Lorem consectetur tempor non aliqua proident nostrud nulla quis anim ad. Esse proident sunt in occaecat. Culpa in tempor excepteur officia nulla laborum sunt id ullamco eu. Nulla sunt incididunt eu deserunt excepteur.
-
-Laboris minim in id laboris eu ipsum enim dolore aute nulla. Quis nisi veniam pariatur velit culpa. Elit in enim dolore eu nulla officia esse ad deserunt aute esse et mollit. Minim excepteur laborum duis elit velit ex reprehenderit cupidatat irure aliquip esse duis magna.

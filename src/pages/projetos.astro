@@ -6,8 +6,14 @@ import { getCollection } from "astro:content";
 import { Image } from "astro:assets";
 
 const projetos = await getCollection("projetos");
-projetos.sort((a, b) => b.data.ano - a.data.ano);
-const inicial = Math.min(1, projetos.length - 1);
+projetos.sort(
+  (a, b) =>
+    parseInt(b.data.ano) - parseInt(a.data.ano) || b.data.ordem - a.data.ordem,
+);
+const inicial = Math.max(
+  0,
+  projetos.findIndex((p) => p.id === "caipora-amana-ii"),
+);
 ---
 
 <Layout>
@@ -35,6 +41,7 @@ const inicial = Math.min(1, projetos.length - 1);
               <Image
                 src={data.patch ?? data.foto}
                 alt=""
+                loading="eager"
                 width={300}
                 height={300}
               />
@@ -43,12 +50,24 @@ const inicial = Math.min(1, projetos.length - 1);
         </div>
 
         <div class="info" aria-live="polite">
-          {projetos.map(({ id, data }, i) => (
+          {projetos.map(({ data }, i) => (
             <article hidden={i !== inicial}>
               <h1>{data.nome}</h1>
               <p>{data.ano}</p>
-              <Image src={data.foto} alt={`Projeto ${data.nome}`} />
-              <p>{data.resumo}</p>
+              <Image
+                src={data.foto}
+                alt={`Projeto ${data.nome}`}
+                loading="eager"
+              />
+              {data.topicos ? (
+                <ol type="i">
+                  {data.topicos.map((t) => (
+                    <li>{t}</li>
+                  ))}
+                </ol>
+              ) : (
+                <p>{data.resumo}</p>
+              )}
             </article>
           ))}
         </div>
@@ -72,6 +91,44 @@ const inicial = Math.min(1, projetos.length - 1);
       fichas.forEach((ficha, i) => (ficha.hidden = i !== escolhido));
     });
   });
+
+  let travado = false;
+  let acumulado = 0;
+
+  window.addEventListener(
+    "wheel",
+    (e) => {
+      if (window.innerWidth <= 900 || e.ctrlKey) return;
+
+      // ficha com texto sobrando: deixa rolar antes de trocar de projeto
+      const info = (e.target as Element).closest(".info");
+      if (info) {
+        const sobraAbaixo =
+          info.scrollTop + info.clientHeight < info.scrollHeight - 1;
+        if (
+          (e.deltaY > 0 && sobraAbaixo) ||
+          (e.deltaY < 0 && info.scrollTop > 0)
+        )
+          return;
+      }
+      e.preventDefault();
+      if (travado) return;
+
+      acumulado += e.deltaY;
+      if (Math.abs(acumulado) < 80) return;
+
+      const lista = [...itens] as HTMLElement[];
+      const atual = lista.findIndex((el) => el.classList.contains("ativo"));
+      const proximo = lista[atual + Math.sign(acumulado)];
+      acumulado = 0;
+      if (!proximo) return;
+
+      proximo.click();
+      travado = true;
+      setTimeout(() => (travado = false), 400);
+    },
+    { passive: false },
+  );
 </script>
 
 <style>
@@ -206,6 +263,11 @@ const inicial = Math.min(1, projetos.length - 1);
 
     .info {
       padding-top: 5rem;
+    }
+
+    .info li {
+      margin-bottom: 0.5rem;
+      line-height: 1.6;
     }
   }
 </style>

@@ -104,4 +104,42 @@ const motivos = [
   a {
     color: inherit;
   }
+
+  @media (min-width: 900px) {
+    main {
+      box-sizing: border-box;
+      min-height: calc(100vh - 5rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4vh;
+      padding: 2vh 1rem;
+    }
+
+    .chamada,
+    .plano {
+      padding: 0;
+    }
+
+    h1 {
+      font-size: min(3.5rem, 7vh);
+    }
+
+    h2 {
+      margin: 0 0 1vh;
+    }
+
+    .chamada p {
+      margin: 2vh 0;
+    }
+
+    article {
+      padding: 3vh 2rem;
+    }
+
+    article p,
+    .plano p {
+      margin: 0;
+    }
+  }
 </style>

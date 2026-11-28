@@ -21,6 +21,8 @@ const colunas = [
       "Somos uma equipe multidisciplinar, com alunos de mais de 15 cursos divididos em cinco áreas: Gestão, Missão, Pesquisa, Extensão e Marketing. Unindo diferentes formações, buscamos excelência por meio da colaboração e troca de conhecimentos, o que enriquece nossos projetos e permite soluções inovadoras para alcançar voos cada vez mais altos.",
   },
 ];
+
+const base = import.meta.env.BASE_URL;
 ---
 
 <section class="quem-somos">
@@ -35,6 +37,12 @@ const colunas = [
         <p>{c.texto}</p>
       </div>
     ))}
+  </div>
+
+  <div class="botao-equipe">
+    <Botao href={`${base}equipe`} variante="secundario">
+      Conheça a equipe
+    </Botao>
   </div>
 </section>
 
@@ -93,5 +101,11 @@ const colunas = [
     font-size: 1.15rem;
     line-height: 1.6;
     hyphens: auto;
+  }
+
+  .botao-equipe {
+    display: flex;
+    justify-content: center;
+    margin-top: 3rem;
   }
 </style>
