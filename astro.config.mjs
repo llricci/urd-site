@@ -3,7 +3,7 @@ import { defineConfig, fontProviders } from 'astro/config';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://llricci.github.io',
+  site: "https://urocket.tech",
   base: '/urd-site/',
 
   fonts: [
